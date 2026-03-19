@@ -20,10 +20,20 @@ const navigation = [
     badge: "12",
   },
   {
+    name: "Project Hub",
+    href: "/project-hub",
+    icon: FolderOpen,
+  },
+  {
     name: "Mentorship",
     href: "/dashboard/mentorship",
     icon: Users,
     badge: "3",
+  },
+  {
+    name: "Mentor Connect",
+    href: "/mentor-connect",
+    icon: Users,
   },
   {
     name: "Companies",

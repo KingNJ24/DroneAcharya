@@ -1,8 +1,6 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
+import React, { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -17,124 +15,115 @@ export default function LoginPage() {
   const [role, setRole] = useState("")
   const [isLoading, setIsLoading] = useState(false)
 
+  const router = require('next/navigation').useRouter();
+  const [error, setError] = useState("");
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
+    e.preventDefault();
+    setIsLoading(true);
+    setError("");
+
+    // Hardcoded admin credentials
+    if (email === "admin@admin.com" && password === "123456") {
+      setIsLoading(false);
+      router.push("/project-hub");
+      return;
+    }
 
     // Simulate login process
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    console.log("Login attempt:", { email, role })
-    setIsLoading(false)
+    setIsLoading(false);
+    setError("Invalid credentials. Please try again.");
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 flex items-center justify-center p-4">
-      <div className="w-full max-w-md space-y-6">
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <Link
-            href="/"
-            className="inline-flex items-center space-x-2 text-muted-foreground hover:text-foreground transition-colors"
+    <div className="p-6 bg-gradient-to-br from-gray-900 via-gray-800 to-black min-h-screen flex items-center justify-center">
+      <div className="max-w-lg w-full bg-gray-700 p-10 rounded-xl shadow-2xl">
+        <h1 className="text-5xl font-extrabold text-center text-white mb-6">Welcome Back</h1>
+        <p className="text-center text-gray-400 mb-8 text-lg">Sign in to your account to continue</p>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {error && (
+            <div className="bg-red-500/20 border border-red-500 text-red-700 rounded-lg px-4 py-2 mb-2 text-center">
+              {error}
+            </div>
+          )}
+          <div>
+            <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
+              Email
+            </label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full px-4 py-3 rounded-lg bg-gray-800 text-gray-300 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+          <div>
+            <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-1">
+              Password
+            </label>
+            <Input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="w-full px-4 py-3 rounded-lg bg-gray-800 text-gray-300 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+
+          {/* Role selection removed from login. Role is set at signup. */}
+          <div className="flex justify-between items-center">
+            <Link
+              href="/forgot-password"
+              className="text-sm text-blue-400 hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
+          <Button
+            type="submit"
+            className="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white hover:scale-105 transition-transform py-3 text-lg font-semibold shadow-lg hover:shadow-xl"
+            disabled={isLoading}
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back to Home</span>
-          </Link>
-          <div className="flex items-center justify-center space-x-2">
-            <Drone className="h-8 w-8 text-primary" />
-            <span className="font-playfair font-bold text-2xl text-foreground">Dron-a-charya</span>
-          </div>
-          <div className="space-y-2">
-            <h1 className="font-playfair font-bold text-2xl text-foreground">Welcome Back</h1>
-            <p className="text-muted-foreground">Sign in to your account to continue</p>
-          </div>
+            {isLoading ? "Signing in..." : "Sign In"}
+          </Button>
+        </form>
+
+        <div className="mt-8 text-center">
+          <p className="text-sm text-gray-400">
+            Don&apos;t have an account?{" "}
+            <Link href="/register" className="text-blue-400 hover:underline">
+              Sign up
+            </Link>
+          </p>
         </div>
 
-        {/* Login Form */}
-        <Card className="border-border shadow-lg">
-          <CardHeader className="space-y-1">
-            <CardTitle className="font-playfair text-xl">Sign In</CardTitle>
-            <CardDescription>Enter your credentials to access your account</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="Enter your email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="bg-background"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="bg-background"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="role">Role</Label>
-                <Select value={role} onValueChange={setRole} required>
-                  <SelectTrigger className="bg-background">
-                    <SelectValue placeholder="Select your role" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="student">Student</SelectItem>
-                    <SelectItem value="professor">Professor</SelectItem>
-                    <SelectItem value="company">Company</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <Link
-                  href="/forgot-password"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-
-              <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? "Signing in..." : "Sign In"}
-              </Button>
-            </form>
-
-            <div className="mt-6 text-center">
-              <p className="text-sm text-muted-foreground">
-                Don't have an account?{" "}
-                <Link href="/register" className="text-primary hover:text-primary/80 font-medium transition-colors">
-                  Sign up
-                </Link>
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Role Information */}
-        <Card className="border-border bg-card/50">
-          <CardContent className="pt-6">
-            <div className="text-center space-y-2">
-              <h3 className="font-medium text-foreground">New to Dron-a-charya?</h3>
-              <p className="text-sm text-muted-foreground">
-                Join as a <strong>Student</strong> to showcase projects, <strong>Professor</strong> to mentor, or{" "}
-                <strong>Company</strong> to discover talent.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="mt-8 bg-gray-800 p-6 rounded-lg shadow-lg">
+          <p className="text-center text-gray-300 mb-4 text-lg">
+            New to Dron-a-charya? Join as a{" "}
+            <span className="font-semibold text-blue-400">Student</span> to showcase projects,{" "}
+            <span className="font-semibold text-blue-400">Professor</span> to mentor, or{" "}
+            <span className="font-semibold text-blue-400">Company</span> to discover talent.
+          </p>
+          <div className="space-y-4">
+            <Button
+              className="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white hover:scale-105 transition-transform py-3 text-lg font-semibold shadow-lg hover:shadow-xl"
+            >
+              Login as User
+            </Button>
+            <Button
+              className="w-full bg-gradient-to-r from-green-600 to-green-500 text-white hover:scale-105 transition-transform py-3 text-lg font-semibold shadow-lg hover:shadow-xl"
+            >
+              Login as Organization
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -1,87 +1,103 @@
+"use client";
+
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Bone as Drone, Users, Shield, Lightbulb, Star, ArrowRight, Play } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 export default function LandingPage() {
+  const router = useRouter()
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
       {/* Navigation */}
-      <nav className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+      <nav className="border-b border-gray-700 bg-gray-800/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-2">
-              <Drone className="h-8 w-8 text-primary" />
-              <span className="font-playfair font-bold text-xl text-foreground">Dron-a-charya</span>
+              <Drone className="h-8 w-8 text-blue-400" />
+              <span className="font-playfair font-bold text-xl text-white">Dron-a-charya</span>
             </div>
             <div className="hidden md:flex items-center space-x-8">
-              <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="#features" className="text-gray-300 hover:text-white transition-colors">
                 Features
               </a>
-              <a href="#testimonials" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="#testimonials" className="text-gray-300 hover:text-white transition-colors">
                 Impact
               </a>
-              <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="#about" className="text-gray-300 hover:text-white transition-colors">
                 About
               </a>
-              <Button variant="outline" size="sm">
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-white border-white hover:bg-blue-600 hover:text-white bg-blue-600"
+                onClick={() => router.push("/login")}
+              >
                 Login
               </Button>
-              <Button size="sm">Get Started</Button>
+              <Button size="sm" className="bg-blue-600 hover:bg-blue-500 text-white">
+                Get Started
+              </Button>
             </div>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5">
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-900 via-gray-900 to-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
               <div className="space-y-4">
-                <Badge variant="secondary" className="w-fit">
+                <Badge variant="secondary" className="w-fit bg-blue-600 text-white">
                   Empowering Innovation
                 </Badge>
-                <h1 className="font-playfair font-bold text-4xl lg:text-6xl text-foreground leading-tight">
+                <h1 className="font-playfair font-bold text-4xl lg:text-6xl text-white leading-tight">
                   Dron-a-charya – Empowering Drone Innovation in India
                 </h1>
-                <p className="text-lg text-muted-foreground leading-relaxed">
+                <p className="text-lg text-gray-300 leading-relaxed">
                   Connect students, professors, and companies in a collaborative ecosystem for drone technology
                   advancement. Build projects, find mentors, and secure opportunities with blockchain-verified
                   contributions.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="text-base">
+                <Button size="lg" className="text-base bg-blue-600 hover:bg-blue-500 text-white">
                   Get Started
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
-                <Button variant="outline" size="lg" className="text-base bg-transparent">
-                  <Play className="mr-2 h-4 w-4" />
-                  Learn More
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="text-base border-white text-white hover:bg-blue-600 hover:text-white bg-blue-600"
+                  onClick={() => router.push("/login")}
+                >
+                  Login
                 </Button>
               </div>
-              <div className="flex items-center space-x-8 text-sm text-muted-foreground">
+              <div className="flex items-center space-x-8 text-sm text-gray-300">
                 <div className="flex items-center space-x-2">
-                  <Users className="h-4 w-4" />
+                  <Users className="h-4 w-4 text-blue-400" />
                   <span>1000+ Users</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Lightbulb className="h-4 w-4" />
+                  <Lightbulb className="h-4 w-4 text-blue-400" />
                   <span>500+ Projects</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Shield className="h-4 w-4" />
+                  <Shield className="h-4 w-4 text-blue-400" />
                   <span>Blockchain Secured</span>
                 </div>
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-square rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 p-8 flex items-center justify-center">
+              <div className="aspect-square rounded-2xl bg-gradient-to-br from-blue-800 to-gray-800 p-8 flex items-center justify-center">
                 <img
                   src="/modern-drone-flying-over-indian-landscape-with-tec.png"
                   alt="Drone innovation in India"
-                  className="w-full h-full object-cover rounded-xl"
+                  className="w-full h-full object-cover rounded-xl shadow-lg"
                 />
               </div>
             </div>
@@ -90,19 +106,12 @@ export default function LandingPage() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-24 bg-card/30">
+      <section id="features" className="py-24 bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-4 mb-16">
-            <Badge variant="outline" className="w-fit mx-auto">
-              Platform Features
-            </Badge>
-            <h2 className="font-playfair font-bold text-3xl lg:text-4xl text-foreground">
-              Everything You Need for Drone Innovation
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Our comprehensive platform brings together all stakeholders in the drone ecosystem
-            </p>
-          </div>
+          <h2 className="text-3xl font-bold text-white mb-6">Platform Features</h2>
+          <p className="text-lg text-gray-300 mb-12">
+            Discover the tools and resources to innovate and collaborate in the drone technology space.
+          </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="border-border hover:shadow-lg transition-shadow">
@@ -130,6 +139,11 @@ export default function LandingPage() {
                 <CardDescription className="text-center">
                   Connect with experienced professors and industry professionals for guidance and mentorship
                 </CardDescription>
+                <div className="text-center mt-4">
+                  <a href="/mentor-connect" className="text-primary hover:underline">
+                    Learn More
+                  </a>
+                </div>
               </CardContent>
             </Card>
 
